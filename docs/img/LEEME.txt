@@ -1,0 +1,4 @@
+Capturas para el README / Screenshots for the README:
+- antes-despues.png: proyecto con capas rotas vs. el mismo proyecto abierto desde el paquete
+- ventana.png: ventana del algoritmo
+- registro.png: registro terminando en LISTO. Paquete verificado
