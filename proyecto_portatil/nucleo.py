@@ -897,6 +897,7 @@ def empaquetar(origen, salida_gpkg, ids_recortar=(), extension=None, copiar_web=
         del ds  # closes the new (empty) GeoPackage
 
         usadas, ya_copiadas, resumen = set(), {}, []
+        recortadas = []  # (nombre, antes, después); después None en rásters
         total = max(1, len(plan))
         for n, (c, tipo) in enumerate(plan):
             if rep.cancelado():
@@ -961,6 +962,8 @@ def empaquetar(origen, salida_gpkg, ids_recortar=(), extension=None, copiar_web=
                                f"   it had the filter [{filtro}]: only its {despues} features were copied"))
                 if recortar:
                     rep.info(t(f"   recortada al área: {antes} → {despues} entidades", f"   clipped to the area: {antes} → {despues} features"))
+                    if (antes < 0 or despues < antes) and (c.name(), antes, despues) not in recortadas:
+                        recortadas.append((c.name(), antes, despues))  # solo las que quedaron incompletas
                 elif not filtro and antes >= 0 and despues != antes:
                     raise ErrorEmpaquetado(t(f"«{c.name()}»: se esperaban {antes} entidades y se copiaron {despues}.",
                                              f"«{c.name()}»: {antes} features were expected and {despues} were copied."))
@@ -984,6 +987,8 @@ def empaquetar(origen, salida_gpkg, ids_recortar=(), extension=None, copiar_web=
                 rep.info(t(f"• {c.name()}  [ráster] → {nombre_archivos}/{nom}.tif", f"• {c.name()}  [raster] → {nombre_archivos}/{nom}.tif"))
                 bandas = f.bandCount()
                 copiar_raster(f, dst, ext_capa)
+                if ext_capa is not None:
+                    recortadas.append((c.name(), None, None))
                 c.setDataSource(dst, c.name(), "gdal", QgsDataProvider.ProviderOptions())
                 if not c.isValid() or c.bandCount() != bandas:
                     raise ErrorEmpaquetado(t(f"El ráster «{c.name()}» no cargó bien desde su copia.",
@@ -1151,6 +1156,20 @@ def empaquetar(origen, salida_gpkg, ids_recortar=(), extension=None, copiar_web=
     rep.info(t(f"Proyecto dentro del GeoPackage: «{nombre_proy}»", f"Project inside the GeoPackage: «{nombre_proy}»"))
     rep.info(t(f"Capas copiadas: {len(resumen)} · en línea: {len(nombres_web)} · imágenes incrustadas: {len(inc.cache)}",
                f"Layers copied: {len(resumen)} · online: {len(nombres_web)} · embedded images: {len(inc.cache)}"))
+    if recortadas:
+        rep.aviso(t(f"{len(recortadas)} capa(s) quedaron RECORTADAS al área de trabajo (no están completas en el paquete):",
+                    f"{len(recortadas)} layer(s) were CLIPPED to the working area (they are not complete in the package):"))
+        for nom, antes, despues in recortadas:
+            if despues is None:
+                rep.info(t(f"   – {nom}: ráster recortado al área", f"   – {nom}: raster clipped to the area"))
+            elif antes < 0:
+                rep.info(t(f"   – {nom}: {despues} entidades", f"   – {nom}: {despues} features"))
+            else:
+                rep.info(t(f"   – {nom}: {despues} de {antes} entidades", f"   – {nom}: {despues} of {antes} features"))
+        rep.info(t("   Si necesitas alguna completa, vuelve a ejecutar sin marcarla en «Capas grandes a recortar» "
+                   "(Parámetros avanzados).",
+                   "   If you need any of them complete, run again without ticking it in «Large layers to clip» "
+                   "(Advanced parameters)."))
     if n_dd:
         rep.info(t(f"Imágenes calculadas por expresión (p. ej. logos del atlas) copiadas: {n_dd}, en «{nombre_archivos}/imagenes».",
                    f"Expression-based images (e.g. atlas logos) copied: {n_dd}, in «{nombre_archivos}/imagenes»."))

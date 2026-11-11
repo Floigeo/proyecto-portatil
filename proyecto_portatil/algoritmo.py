@@ -24,10 +24,12 @@ AYUDA_ES = (
     "con <i>Proyecto → Abrir desde → GeoPackage</i>.</p>"
     "<p><b>Tu proyecto original no se modifica</b>: se lee una copia del archivo guardado. "
     "Por eso hay que <b>guardar el proyecto</b> antes de ejecutar.</p>"
-    "<p><b>Capas a recortar</b> (opcional): capas grandes (p. ej. localidades de todo el país o un ráster "
-    "nacional) que se reducen al área de trabajo. Si no indicas el área, se usa la de los mapas "
+    "<p><b>Todas las capas se copian completas</b>, tal como están en tu proyecto.</p>"
+    "<p><b>Recortar capas grandes</b> (opcional, en <i>Parámetros avanzados</i>): por ejemplo localidades de todo el país o un ráster "
+    "nacional, que se reducen al área de trabajo. Si no indicas el área, se usa la de los mapas "
     "de los layouts con un margen de 25 % (sin contar los mapas de ubicación que muestran el recuadro "
-    "de otro mapa). En capas vectoriales se conservan completas las entidades que tocan el área. "
+    "de otro mapa). <b>De las capas que marques solo se conservan las entidades que tocan el área</b>; "
+    "no marques las que necesites completas. "
     "Si una capa no se puede recortar (p. ej. por su sistema de coordenadas), se copia completa "
     "y se avisa en el registro.</p>"
     "<p><b>Rásters</b>: se copian como GeoTIFF comprimido en la carpeta <i>&lt;nombre&gt;_archivos</i> "
@@ -43,10 +45,12 @@ AYUDA_EN = (
     "with <i>Project → Open From → GeoPackage</i>.</p>"
     "<p><b>Your original project is not modified</b>: a copy of the saved file is read. "
     "That is why you must <b>save the project</b> before running.</p>"
-    "<p><b>Layers to clip</b> (optional): large layers (e.g. nationwide localities or a national raster) "
+    "<p><b>Every layer is copied in full</b>, exactly as it is in your project.</p>"
+    "<p><b>Clip large layers</b> (optional, under <i>Advanced parameters</i>): for example nationwide localities or a national raster, "
     "that are reduced to the working area. If you leave the area empty, the extent of the layout maps "
     "plus a 25 % margin is used (locator maps that show the frame of another map are not counted). "
-    "In vector layers, features touching the area are kept whole. "
+    "<b>For the layers you tick, only the features touching the area are kept</b>; "
+    "do not tick the ones you need complete. "
     "If a layer cannot be clipped (e.g. because of its coordinate system), it is copied in full "
     "and a warning is logged.</p>"
     "<p><b>Rasters</b>: copied as compressed GeoTIFF into the <i>&lt;name&gt;_files</i> folder next to the "
@@ -86,15 +90,22 @@ class EmpaquetarProyecto(QgsProcessingAlgorithm):
     def initAlgorithm(self, config=None):
         self.addParameter(QgsProcessingParameterFileDestination(
             self.SALIDA, t("GeoPackage portátil a crear", "Portable GeoPackage to create"), "GeoPackage (*.gpkg)"))
-        self.addParameter(QgsProcessingParameterMultipleLayers(
-            self.RECORTAR, t("Capas a recortar al área de trabajo (opcional)",
-                             "Layers to clip to the working area (optional)"), TIPO_CAPAS, optional=True))
-        self.addParameter(QgsProcessingParameterExtent(
-            self.EXTENSION, t("Área de recorte (vacío = área de los mapas del layout + 25 %)",
-                              "Clipping area (empty = extent of the layout maps + 25 %)"), optional=True))
         self.addParameter(QgsProcessingParameterBoolean(
             self.ROTAS, t("Continuar aunque haya capas que no cargan (se dejan tal cual, sin copiar)",
                           "Continue even if some layers do not load (they are left as is, not copied)"), False))
+        # El recorte es opcional y avanzado: lo normal es llevarse el proyecto completo, tal cual.
+        r = QgsProcessingParameterMultipleLayers(
+            self.RECORTAR, t("Capas grandes a recortar al área de trabajo (opcional; solo conservan las entidades "
+                             "del área, las demás capas se copian completas)",
+                             "Large layers to clip to the working area (optional; they keep only the features "
+                             "in the area, every other layer is copied in full)"), TIPO_CAPAS, optional=True)
+        r.setFlags(r.flags() | AVANZADO)
+        self.addParameter(r)
+        e = QgsProcessingParameterExtent(
+            self.EXTENSION, t("Área de recorte (vacío = área de los mapas del layout + 25 %)",
+                              "Clipping area (empty = extent of the layout maps + 25 %)"), optional=True)
+        e.setFlags(e.flags() | AVANZADO)
+        self.addParameter(e)
         w = QgsProcessingParameterBoolean(self.WEB, t("Copiar también capas vectoriales en línea (WFS/ArcGIS)",
                                                       "Also copy online vector layers (WFS/ArcGIS)"), False)
         w.setFlags(w.flags() | AVANZADO)

@@ -11,7 +11,7 @@ Author: **Florencio García · Distrito Geo** (distritogeo01@gmail.com). Develop
 ## Install (once per computer)
 
 1. In QGIS: **Plugins → Manage and Install Plugins → Install from ZIP**.
-2. Choose `proyecto_portatil_v1.2.1.zip` → **Install Plugin**.
+2. Choose `proyecto_portatil_v1.2.2.zip` → **Install Plugin**.
 3. A button (a box with a map) appears on the toolbar. The tool is also under **Plugins → Portable Project** and in the **Processing Toolbox → Portable Project**.
 
 ## Use
@@ -19,7 +19,8 @@ Author: **Florencio García · Distrito Geo** (distritogeo01@gmail.com). Develop
 1. **Save your project** (Ctrl+S). The package is built from the saved file, and your project is **not modified**.
 2. Click **Package portable project**.
 3. In **Portable GeoPackage to create**, choose a folder and a name, for example `My study area map.gpkg`.
-4. Optional: in **Layers to clip**, tick very large layers (for example nationwide localities or a national raster).
+4. **Every layer is copied in full**, exactly as it is in your project. You do not need to tick anything else.
+   - Optional, under **Advanced parameters → Large layers to clip**: tick only the very large layers you want to reduce to your working area (for example nationwide localities or a national raster). **Those layers keep only the features in the area**; do not tick the ones you need complete.
    - If you leave the **Clipping area** empty, the extent of your layout maps plus a 25 % margin is used. Locator maps (maps that show the frame of another map, such as a globe) are not counted.
    - Clipping keeps whole any feature that touches the area.
    - If a layer cannot be clipped (for example because of its coordinate system), it is copied in full and a warning is logged.
@@ -86,6 +87,7 @@ If a package with the same name already exists, it is **not deleted**: it is ren
 
 ## Changelog
 
+- **1.2.2**: clipping moves to *Advanced parameters*, so the default is to take the whole project as it is; the end of the log lists the layers that were clipped (how many features they kept out of how many).
 - **1.2.1**: atlas logos built with `@project_folder` are found in the package too; images inside layout maps with "Lock styles for layers" and inside each layer's saved styles are embedded.
 - **1.2.0**: atlas: the coverage layer is no longer clipped, the automatic area covers every page and expression-based logos travel with the package (verified page by page).
 - **1.1.0**: English interface (chosen automatically from the QGIS language); if the clipping area or the layer has no valid coordinate system, it no longer clips "blindly": the layer is copied in full with a warning; tested on QGIS 3.44 LTR and 4.2.1; first public release. In an English QGIS, the raster folder is called `Name_files/`.

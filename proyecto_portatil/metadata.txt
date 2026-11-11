@@ -2,14 +2,13 @@
 name=Proyecto portátil (Portable Project)
 qgisMinimumVersion=3.34
 qgisMaximumVersion=4.99
-supportsQt6=True
 description=Packages the open project into a single self-contained GeoPackage (layers, styles, layouts and images) that opens exactly the same on any computer, atlases included. / Empaqueta el proyecto en un GeoPackage autocontenido que abre igual en cualquier computadora.
 about=Share a QGIS project without broken layers or missing images. Portable Project packages the saved project into ONE self-contained GeoPackage that also stores the project itself, so on another computer it opens with Project > Open From > GeoPackage, exactly as it was.
     What makes it different: (1) the original project and data are never modified; (2) every package is verified before delivery by reopening a copy from another folder and checking layers, feature counts and images, so a broken package is never handed over; (3) full atlas support: the coverage layer is kept complete and per-page images computed by expressions (e.g. a logo field) are copied and checked page by page; (4) images are embedded everywhere: layout pictures, SVG/raster symbols, label backgrounds, saved layer styles and maps with locked styles.
-    Also: optional clipping of large layers to the working area, temporary and virtual layers copied from the open project, rasters as compressed GeoTIFF plus a ZIP to share, available as a toolbar button and as a Processing algorithm (usable in models and batch). Interface in English and Spanish.
+    Also: optional clipping of large layers to the working area (advanced parameter), temporary and virtual layers copied from the open project, rasters as compressed GeoTIFF plus a ZIP to share, available as a toolbar button and as a Processing algorithm (usable in models and batch). Interface in English and Spanish.
     Requirements and limitations: no external dependencies. Online services (WMS/XYZ/ArcGIS basemaps) are kept as links and need internet. Fonts used by the project must be installed on the other computer (the log lists them). Layers that do not load in the original project must be fixed first, or skipped with an option.
     / Español: empaqueta el proyecto en un GeoPackage autocontenido que abre igual en cualquier computadora, incluidos atlas; tu proyecto original no se modifica y el paquete se verifica antes de entregarlo.
-version=1.2.1
+version=1.2.2
 author=Florencio García · Distrito Geo
 email=distritogeo01@gmail.com
 homepage=https://github.com/Floigeo/proyecto-portatil
@@ -22,6 +21,7 @@ deprecated=False
 hasProcessingProvider=yes
 tags=project,package,geopackage,share,portable,layout,atlas,styles,embed,proyecto,empaquetar,compartir
 changelog=
+    1.2.2: clipping moves to Advanced parameters, so by default the whole project is packaged as it is; the end of the log lists every clipped layer (features kept out of total).
     1.2.1: atlas images built with @project_folder (which inside a GeoPackage starts with "geopackage:") are found in the package; images inside locked layer styles of layout maps and inside saved alternative styles are embedded too.
     1.2.0: atlas support (coverage layer never clipped, automatic area covers every page, expression-based images such as per-page logos are copied and verified page by page, layout maps keep their position).
     1.1.0: English interface (chosen automatically from the QGIS language); never clips "blindly" when the clipping area or the layer has no valid CRS (the layer is copied in full with a warning); tested on QGIS 3.44 LTR and 4.2; public release.

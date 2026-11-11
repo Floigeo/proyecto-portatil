@@ -24,7 +24,7 @@
 ### Instalar
 
 - **Desde QGIS:** *Complementos → Administrar e instalar complementos*, busca **Proyecto portátil** e instálalo.
-- **Desde un ZIP:** descarga `proyecto_portatil_v1.2.1.zip` desde [Releases](https://github.com/Floigeo/proyecto-portatil/releases) y en QGIS usa *Complementos → Administrar e instalar complementos → Instalar a partir de ZIP*.
+- **Desde un ZIP:** descarga `proyecto_portatil_v1.2.2.zip` desde [Releases](https://github.com/Floigeo/proyecto-portatil/releases) y en QGIS usa *Complementos → Administrar e instalar complementos → Instalar a partir de ZIP*.
 
 ### Usar
 
@@ -56,7 +56,7 @@ Ever sent a QGIS project and the other computer showed broken layers, missing lo
 ### Install
 
 - **From QGIS:** *Plugins → Manage and Install Plugins*, search for **Portable Project** and install it.
-- **From a ZIP:** download `proyecto_portatil_v1.2.1.zip` from [Releases](https://github.com/Floigeo/proyecto-portatil/releases) and in QGIS use *Plugins → Manage and Install Plugins → Install from ZIP*.
+- **From a ZIP:** download `proyecto_portatil_v1.2.2.zip` from [Releases](https://github.com/Floigeo/proyecto-portatil/releases) and in QGIS use *Plugins → Manage and Install Plugins → Install from ZIP*.
 
 ### Use
 
