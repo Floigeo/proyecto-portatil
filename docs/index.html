@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Proyecto portátil</title>
+<meta name="description" content="Guía de uso, paso a paso y con capturas, del complemento Proyecto portátil para QGIS. Explica cómo instalarlo, empaquetar un proyecto completo en un solo GeoPackage y abrirlo en otra computadora. Incluye un antes y después, consejos y enlaces de descarga. Tutorial o manual rápido de un plugin de SIG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--soft:light-dark(#4a5258,#a9b6ba);--teal:light-dark(#0b5d63,#5cc3c9);--band:light-dark(#eef5f5,#132024);--rule:light-dark(#d9e0e2,#26363a);--shot:light-dark(#ffffff,#1a2a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.2vw,52px);max-width:16ch}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:12px}
+h3{font-size:19px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px;max-width:66ch}
+a{color:var(--teal);font-weight:500}
+img{max-width:100%;display:block;height:auto}
+.lead{font-size:clamp(18px,2vw,20px);color:var(--soft);margin-top:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;text-decoration:none;border:1.5px solid var(--teal)}
+.cta a:first-child{background:var(--teal);color:var(--bg)}
+.cta a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.by{font-size:15px;color:var(--soft);margin-top:18px}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:clamp(28px,4vw,44px)}
+figure{margin:0}
+.shot{background:var(--shot);border:1px solid var(--rule);border-radius:10px;overflow:hidden;box-shadow:0 10px 30px -18px #0b2b30}
+figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+figcaption b{color:var(--ink)}
+.bad b{color:#c0392b}
+.good b{color:var(--teal)}
+.prob{background:var(--band)}
+.prob .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.steps{display:grid;gap:clamp(36px,5vw,60px);margin-top:28px}
+.step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:start}
+.n{font-family:"Libre Caslon Text",Georgia,serif;font-size:44px;line-height:1;color:var(--teal);margin-bottom:8px}
+.path{display:inline-block;background:var(--band);border:1px solid var(--rule);border-radius:6px;padding:1px 8px;font-size:15px;font-weight:500}
+.pair{display:grid;gap:14px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(14px,2vw,22px);margin-top:20px}
+.tip{border-top:2px solid var(--teal);padding-top:12px}
+.tip p{font-size:16px;color:var(--soft)}
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:15px;color:var(--soft)}
+@media(max-width:760px){.ba,.prob .wrap,.step{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <h1>Comparte tu proyecto de QGIS completo, en un solo archivo</h1>
+  <p class="lead"><b>Proyecto portátil</b> es un complemento gratuito para QGIS. Reúne capas, estilos, composiciones, atlas e imágenes en un GeoPackage que se abre igual en cualquier computadora.</p>
+  <div class="cta">
+   <a href="https://plugins.qgis.org/plugins/proyecto_portatil/">Ver en el repositorio de QGIS</a>
+   <a href="https://github.com/Floigeo/proyecto-portatil">Código en GitHub</a>
+  </div>
+  <p class="by">Por Florencio García · QGIS 3.34 o posterior y QGIS 4 · Español e inglés</p>
+  <div class="ba">
+   <figure class="bad"><div class="shot"><img src="img/00_roto.png" alt="Composición de QGIS abierta en otra computadora: el mapa vacío, sin logo y con los campos sin datos" width="1080" height="770"></div><figcaption><b>Sin el complemento.</b> El proyecto llega a otra computadora sin mapa, sin logo y sin datos.</figcaption></figure>
+   <figure class="good"><div class="shot"><img src="img/07_resultado.png" alt="La misma composición abierta desde el GeoPackage: mapa, título y logo de cada página del atlas" width="1080" height="770"></div><figcaption><b>Con Proyecto portátil.</b> El mismo proyecto, abierto desde el paquete: mapa, título y logo en cada página del atlas.</figcaption></figure>
+  </div>
+ </div>
+</header>
+
+<section class="band prob">
+ <div class="wrap">
+  <div>
+   <h2>Por qué se rompe un proyecto</h2>
+   <p>El archivo <b>.qgz</b> no guarda tus datos: guarda las <b>rutas</b> a tus carpetas. En otra computadora esas rutas no existen y QGIS muestra capas no disponibles, logos vacíos y símbolos perdidos.</p>
+   <p>Proyecto portátil copia todo dentro de un GeoPackage y guarda el proyecto ahí mismo. Tu proyecto original no se modifica.</p>
+  </div>
+  <figure><div class="shot"><img src="img/00_capas_no_disponibles.png" alt="Ventana de QGIS que avisa de capas no disponibles con sus rutas relativas" width="834" height="505"></div><figcaption>Lo que ve quien recibe solo el archivo del proyecto.</figcaption></figure>
+ </div>
+</section>
+
+<section class="band" id="pasos">
+ <div class="wrap">
+  <h2>Cómo usarlo, en cinco pasos</h2>
+  <div class="steps">
+
+   <div class="step">
+    <div><div class="n">1</div><h3>Instálalo desde QGIS</h3>
+     <p>Abre <span class="path">Complementos → Administrar e instalar complementos</span>, busca <b>portátil</b> y pulsa <b>Instalar complemento</b>.</p></div>
+    <figure><div class="shot"><img src="img/01_instalar_full.png" alt="Administrador de complementos de QGIS con Proyecto portátil seleccionado" width="1004" height="680"></div></figure>
+   </div>
+
+   <div class="step">
+    <div><div class="n">2</div><h3>Guarda tu proyecto y abre el complemento</h3>
+     <p>Guarda el proyecto antes de empezar. Luego pulsa el botón de la caja en la barra de herramientas, o ve a <span class="path">Complementos → Proyecto portátil → Empaquetar proyecto portátil</span>.</p>
+     <p>También está en la Caja de herramientas de Procesos, para usarlo en modelos o por lotes.</p></div>
+    <figure><div class="shot"><img src="img/02_menu.png" alt="Menú Complementos de QGIS con la opción Empaquetar proyecto portátil" width="1100" height="420"></div></figure>
+   </div>
+
+   <div class="step">
+    <div><div class="n">3</div><h3>Elige dónde guardar el paquete y pulsa Ejecutar</h3>
+     <p>En <b>GeoPackage portátil a crear</b> indica la carpeta y el nombre del archivo. Pulsa <b>Ejecutar</b>.</p>
+     <p>En <b>Advanced Parameters</b> puedes recortar capas muy grandes a tu zona de trabajo.</p></div>
+    <figure><div class="shot"><img src="img/03_dialogo.png" alt="Ventana del complemento con la ruta del GeoPackage de salida y el botón Ejecutar" width="583" height="345"></div></figure>
+   </div>
+
+   <div class="step">
+    <div><div class="n">4</div><h3>Espera el mensaje «LISTO. Paquete verificado»</h3>
+     <p>Antes de entregarte el paquete, el complemento lo abre desde otra carpeta y revisa capas, número de elementos e imágenes. Si algo falla, no entrega nada y te dice por qué.</p>
+     <p>Si el proyecto tiene rásters o imágenes por página del atlas, también crea un <b>ZIP</b>: comparte ese ZIP.</p></div>
+    <figure><div class="shot"><img src="img/04_registro.png" alt="Registro del complemento con el mensaje LISTO. Paquete verificado" width="583" height="345"></div></figure>
+   </div>
+
+   <div class="step">
+    <div><div class="n">5</div><h3>Ábrelo en la otra computadora</h3>
+     <p>Descomprime el ZIP si lo hay. En QGIS ve a <span class="path">Proyecto → Abrir desde → GeoPackage</span>, elige el archivo y pulsa <b>Aceptar</b>.</p>
+     <p>Aparecen las capas, los estilos y la composición con todas sus páginas.</p></div>
+    <div class="pair">
+     <figure><div class="shot"><img src="img/05_abrir_desde.png" alt="Menú Proyecto de QGIS con Abrir desde y GeoPackage" width="760" height="420"></div></figure>
+     <figure><div class="shot"><img src="img/06_cargar.png" alt="Ventana Cargar proyecto de GeoPackage con el paquete seleccionado" width="552" height="128"></div></figure>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<section class="band prob">
+ <div class="wrap" style="display:block">
+  <h2>Antes de compartir</h2>
+  <div class="tips">
+   <div class="tip"><h3>No cambies el nombre del .gpkg</h3><p>El proyecto guardado dentro busca su archivo por nombre.</p></div>
+   <div class="tip"><h3>Instala las fuentes</h3><p>Las tipografías del proyecto deben estar en la otra computadora. El registro te dice cuáles usa.</p></div>
+   <div class="tip"><h3>Los mapas base en línea siguen en línea</h3><p>Servicios WMS, XYZ o ArcGIS se guardan como enlaces y necesitan internet.</p></div>
+   <div class="tip"><h3>Arregla primero las capas rotas</h3><p>Si una capa no carga en tu proyecto original, repárala o márcala para omitirla.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Pruébalo con el proyecto de ejemplo</h2>
+  <p>El repositorio trae la carpeta <b>ejemplo</b> con datos ficticios: un atlas de seis páginas con un logo distinto en cada una. Es la que aparece en esta guía.</p>
+  <p>¿Encontraste un error o tienes una idea? <a href="https://github.com/Floigeo/proyecto-portatil/issues">Cuéntalo en GitHub</a>.</p>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <span>Proyecto portátil · Florencio García</span>
+  <span>Gratuito y de código abierto (GPL v2 o posterior)</span>
+ </div>
+</footer>
+
+</body>
+</html>
